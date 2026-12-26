@@ -1,0 +1,57 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Soft Natural Canvas -->
+  <rect width="640" height="480" rx="28" fill="#F2F4F1"/>
+
+  <!-- Organic Botanical Background Shapes -->
+  <path d="M510 480C510 386 565 320 640 310V480H510Z" fill="#CEE9DC"/>
+  <path d="M0 165C72 155 130 96 135 0H0V165Z" fill="#E6E9E5"/>
+  <circle cx="520" cy="108" r="46" fill="#CEE9DC"/>
+  <circle cx="128" cy="376" r="28" fill="#CEE9DC"/>
+
+  <!-- Subtle Dot Grid Accent -->
+  <circle cx="468" cy="84" r="4" fill="#BFC9C3"/>
+  <circle cx="490" cy="84" r="4" fill="#BFC9C3"/>
+  <circle cx="468" cy="106" r="4" fill="#BFC9C3"/>
+  <circle cx="490" cy="106" r="4" fill="#BFC9C3"/>
+
+  <!-- Back Stacked Job Card (Secondary) -->
+  <rect x="108" y="96" width="324" height="196" rx="20" fill="#FFFFFF" stroke="#E1E3E0" stroke-width="2"/>
+  <rect x="136" y="124" width="44" height="44" rx="12" fill="#E6F4EE"/>
+  <path d="M150 146L156 152L168 139" stroke="#1B5E4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="196" y="128" width="144" height="14" rx="7" fill="#E6E9E5"/>
+  <rect x="196" y="150" width="96" height="10" rx="5" fill="#F2F4F1"/>
+
+  <!-- Main Foreground Job Card -->
+  <rect x="156" y="152" width="348" height="224" rx="22" fill="#FFFFFF" stroke="#BFC9C3" stroke-width="2"/>
+
+  <!-- Card Header: Company Badge + Verified Pill -->
+  <rect x="184" y="180" width="52" height="52" rx="14" fill="#004534"/>
+  <path d="M214.5 194V210.5C214.5 214.9 210.9 218.5 206.5 218.5C203.5 218.5 200.9 216.8 199.5 214.3" stroke="#CEE9DC" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="214.5" cy="194" r="2.5" fill="#FFFFFF"/>
+
+  <rect x="252" y="184" width="168" height="16" rx="8" fill="#191C1B"/>
+  <rect x="252" y="210" width="116" height="11" rx="5.5" fill="#BFC9C3"/>
+
+  <!-- Category & Work Mode Pills -->
+  <rect x="184" y="254" width="84" height="28" rx="14" fill="#CEE9DC"/>
+  <rect x="200" y="264" width="52" height="8" rx="4" fill="#004534"/>
+  <rect x="278" y="254" width="76" height="28" rx="14" fill="#F2F4F1"/>
+  <rect x="294" y="264" width="44" height="8" rx="4" fill="#404944"/>
+  <rect x="364" y="254" width="88" height="28" rx="14" fill="#EDF2FF"/>
+  <rect x="380" y="264" width="56" height="8" rx="4" fill="#3B5BDB"/>
+
+  <!-- Card Footer: Salary & Apply Action -->
+  <line x1="184" y1="304" x2="476" y2="304" stroke="#E1E3E0" stroke-width="2"/>
+  <rect x="184" y="324" width="128" height="16" rx="8" fill="#1B5E4A"/>
+  <rect x="392" y="318" width="84" height="32" rx="10" fill="#004534"/>
+  <rect x="412" y="330" width="44" height="8" rx="4" fill="#FFFFFF"/>
+
+  <!-- Floating Search Lens Accent -->
+  <circle cx="486" cy="148" r="36" fill="#CEE9DC" stroke="#004534" stroke-width="4"/>
+  <circle cx="482" cy="144" r="14" fill="#FFFFFF" stroke="#004534" stroke-width="3.5"/>
+  <line x1="492" y1="154" x2="504" y2="166" stroke="#004534" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Floating Verified Checkmark Badge -->
+  <circle cx="152" cy="356" r="30" fill="#004534"/>
+  <path d="M139 356L148 365L166 347" stroke="#CEE9DC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
