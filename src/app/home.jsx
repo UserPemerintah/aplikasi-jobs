@@ -1,9 +1,22 @@
-import Lucide from "@react-native-vector-icons/lucide";
+import { Lucide } from "@react-native-vector-icons/lucide";
 import { Image } from "expo-image";
-import { Pressable, Text, View } from "react-native";
+import { useState } from "react";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
+  const [activeFilter, setActiveFilter] = useState("Semua");
+  const [activeTab, setActiveTab] = useState("Beranda");
+
+  const filters = ["Semua", "FreshGraduate", "Full Time", "Remote"];
+
+  const navigation = [
+    { name: "Beranda", icon: "home" },
+    { name: "Cari", icon: "search" },
+    { name: "Lamaran", icon: "briefcase" },
+    { name: "Profil", icon: "user" },
+  ];
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "white" }}>
       <View style={{ flex: 1 }}>
@@ -11,11 +24,10 @@ export default function Home() {
         <View
           style={{
             width: "90%",
-            margin: "auto",
+            alignSelf: "center",
             marginTop: 20,
             flexDirection: "row",
             alignItems: "center",
-            // justifyContent: "space-between",
             gap: 10,
           }}
         >
@@ -23,12 +35,114 @@ export default function Home() {
             source={require("../../assets/images/tabIcons/screen.svg")}
             style={{ width: 40, height: 40 }}
           />
-          <Text style={{ color: "black", fontSize: 20, fontWeight: "medium" }}>
+
+          <Text style={{ color: "black", fontSize: 20, fontWeight: "500" }}>
             JobsSearch
           </Text>
         </View>
 
-        {/* Bottom Bar */}
+        {/* Home Header */}
+        <View style={{ width: "90%", alignSelf: "center", marginTop: 20 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <View style={{ flex: 1, paddingRight: 10 }}>
+              <Text style={{ fontSize: 16 }}>
+                Selamat Malem, Rado Hidayatulloh
+              </Text>
+
+              <View style={{ marginTop: 5 }}>
+                <Text style={{ fontSize: 20, fontWeight: "bold" }}>
+                  Temukan pekerjaan yang
+                </Text>
+
+                <Text style={{ fontSize: 20, fontWeight: "bold" }}>
+                  pas buatmu
+                </Text>
+              </View>
+            </View>
+
+            <Image
+              source={require("../../assets/images/tabIcons/screen.svg")}
+              style={{ width: 50, height: 50, borderRadius: 100 }}
+            />
+          </View>
+
+          {/* Search */}
+          <View style={{ marginTop: 30 }}>
+            <View
+              style={{
+                flexDirection: "row",
+                borderColor: "#636363ac",
+                borderWidth: 2,
+                borderRadius: 10,
+                alignItems: "center",
+                gap: 10,
+                paddingHorizontal: 12,
+              }}
+            >
+              <Lucide name="search" size={20} color="#4B5563" />
+
+              <TextInput
+                placeholder="cari posisi yang cocok untuk kamu"
+                style={{ flex: 1, paddingVertical: 10 }}
+              />
+            </View>
+          </View>
+        </View>
+
+        {/* Filter Jobs */}
+        <View
+          style={{
+            width: "90%",
+            alignSelf: "center",
+            marginTop: 20,
+          }}
+        >
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{
+              flexDirection: "row",
+              gap: 15,
+            }}
+          >
+            {filters.map((filter) => {
+              const isActive = activeFilter === filter;
+
+              return (
+                <Pressable
+                  key={filter}
+                  onPress={() => setActiveFilter(filter)}
+                  style={{
+                    backgroundColor: isActive ? "#1a5627" : "#f1f1f1",
+                    borderColor: isActive ? "#1a5627" : "#58585842",
+                    borderWidth: 1,
+                    padding: 8,
+                    minWidth: filter === "Semua" ? 90 : 120,
+                    borderRadius: 10,
+                  }}
+                >
+                  <Text
+                    style={{
+                      textAlign: "center",
+                      color: isActive ? "white" : "#373636",
+                      fontWeight: isActive ? "600" : "500",
+                    }}
+                  >
+                    {filter}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        </View>
+
+        {/* Bottom Navigation */}
         <View
           style={{
             position: "absolute",
@@ -48,48 +162,46 @@ export default function Home() {
               justifyContent: "space-around",
             }}
           >
-            {/* Menu 1: Aktif (dengan kapsul hijau pastel) */}
-            <Pressable style={{ flex: 1, alignItems: "center", gap: 4 }}>
-              <View
-                style={{
-                  backgroundColor: "#CEE9DC",
-                  paddingHorizontal: 20,
-                  paddingVertical: 6,
-                  borderRadius: 999,
-                }}
-              >
-                <Lucide name="home" size={20} color="#0B2E1E" />
-              </View>
-              <Text
-                style={{ color: "#0B2E1E", fontSize: 12, fontWeight: "600" }}
-              >
-                Beranda
-              </Text>
-            </Pressable>
+            {navigation.map((item) => {
+              const isActive = activeTab === item.name;
 
-            {/* Menu 2 */}
-            <Pressable style={{ flex: 1, alignItems: "center", gap: 4 }}>
-              <View style={{ paddingHorizontal: 20, paddingVertical: 6 }}>
-                <Lucide name="search" size={20} color="#4B5563" />
-              </View>
-              <Text style={{ color: "#4B5563", fontSize: 12 }}>Cari</Text>
-            </Pressable>
+              return (
+                <Pressable
+                  key={item.name}
+                  onPress={() => setActiveTab(item.name)}
+                  style={{
+                    flex: 1,
+                    alignItems: "center",
+                    gap: 4,
+                  }}
+                >
+                  <View
+                    style={{
+                      backgroundColor: isActive ? "#CEE9DC" : "transparent",
+                      paddingHorizontal: 20,
+                      paddingVertical: 6,
+                      borderRadius: 999,
+                    }}
+                  >
+                    <Lucide
+                      name={item.icon}
+                      size={20}
+                      color={isActive ? "#0B2E1E" : "#4B5563"}
+                    />
+                  </View>
 
-            {/* Menu 3 */}
-            <Pressable style={{ flex: 1, alignItems: "center", gap: 4 }}>
-              <View style={{ paddingHorizontal: 20, paddingVertical: 6 }}>
-                <Lucide name="briefcase" size={20} color="#4B5563" />
-              </View>
-              <Text style={{ color: "#4B5563", fontSize: 12 }}>Lamaran</Text>
-            </Pressable>
-
-            {/* Menu 4 */}
-            <Pressable style={{ flex: 1, alignItems: "center", gap: 4 }}>
-              <View style={{ paddingHorizontal: 20, paddingVertical: 6 }}>
-                <Lucide name="user" size={20} color="#4B5563" />
-              </View>
-              <Text style={{ color: "#4B5563", fontSize: 12 }}>Profil</Text>
-            </Pressable>
+                  <Text
+                    style={{
+                      color: isActive ? "#0B2E1E" : "#4B5563",
+                      fontSize: 12,
+                      fontWeight: isActive ? "600" : "400",
+                    }}
+                  >
+                    {item.name}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
         </View>
       </View>
