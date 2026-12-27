@@ -1,5 +1,6 @@
-import { Lucide } from "@react-native-vector-icons/lucide";
+import Lucide from "@react-native-vector-icons/lucide";
 import { Image } from "expo-image";
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { Keyboard, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,10 +14,10 @@ export default function Home() {
   const filters = ["Semua", "FreshGraduate", "Full Time", "Remote"];
 
   const navigation = [
-    { name: "Beranda", icon: "home" },
-    { name: "Cari", icon: "search" },
-    { name: "Lamaran", icon: "briefcase" },
-    { name: "Profil", icon: "user" },
+    { name: "Beranda", icon: "home", link: "/home" },
+    { name: "Cari", icon: "search", link: "/search" },
+    { name: "Lamaran", icon: "briefcase", link: "/lamaran" },
+    { name: "Profil", icon: "user", link: "/profile" },
   ];
 
   // Keyboard Listener
@@ -214,43 +215,45 @@ export default function Home() {
                 const isActive = activeTab === item.name;
 
                 return (
-                  <Pressable
-                    key={item.name}
-                    onPress={() => setActiveTab(item.name)}
-                    style={{
-                      flex: 1,
-                      alignItems: "center",
-                      gap: 4,
-                    }}
-                  >
-                    <View
+                  <Link href={item.link} asChild key={item.name}>
+                    <Pressable
+                      key={item.name}
+                      onPress={() => setActiveTab(item.name)}
                       style={{
-                        backgroundColor: isActive ? "#CEE9DC" : "transparent",
-                        paddingHorizontal: 20,
-                        paddingVertical: 6,
-                        borderRadius: 999,
-                        borderRadius: isActive ? 10 : 0,
+                        flex: 1,
+                        alignItems: "center",
+                        gap: 4,
                       }}
                     >
-                      <Lucide
-                        name={item.icon}
-                        size={20}
-                        color={isActive ? "#0B2E1E" : "#4B5563"}
-                        style={{ borderRadius: 10 }}
-                      />
-                    </View>
+                      <View
+                        style={{
+                          backgroundColor: isActive ? "#CEE9DC" : "transparent",
+                          paddingHorizontal: 20,
+                          paddingVertical: 6,
+                          borderRadius: 999,
+                          borderRadius: isActive ? 10 : 0,
+                        }}
+                      >
+                        <Lucide
+                          name={item.icon}
+                          size={20}
+                          color={isActive ? "#0B2E1E" : "#4B5563"}
+                          style={{ borderRadius: 10 }}
+                        />
+                      </View>
 
-                    <Text
-                      style={{
-                        color: isActive ? "#0B2E1E" : "#4B5563",
-                        fontSize: 12,
-                        fontWeight: isActive ? "600" : "400",
-                        borderRadius: 10,
-                      }}
-                    >
-                      {item.name}
-                    </Text>
-                  </Pressable>
+                      <Text
+                        style={{
+                          color: isActive ? "#0B2E1E" : "#4B5563",
+                          fontSize: 12,
+                          fontWeight: isActive ? "600" : "400",
+                          borderRadius: 10,
+                        }}
+                      >
+                        {item.name}
+                      </Text>
+                    </Pressable>
+                  </Link>
                 );
               })}
             </View>

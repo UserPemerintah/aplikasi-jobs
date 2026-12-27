@@ -26,6 +26,7 @@ export default function RootLayout() {
         <Stack.Screen name="register" />
         <Stack.Screen name="lupapass" />
         <Stack.Screen name="home" />
+        <Stack.Screen name="search" />
       </Stack>
     </ThemeProvider>
   );
