@@ -1,0 +1,41 @@
+name: Expo CI Check
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  check-code:
+    name: Lint, TypeScript & Expo Doctor
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Ambil kode dari repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js dan cache dependencies
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      # 3. Install dependencies dengan bersih
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Cek kesehatan konfigurasi & kompatibilitas paket Expo
+      - name: Run Expo Doctor
+        run: npx expo-doctor
+
+      # 5. Cek kualitas kode (ESLint) - melewati jika belum ada script lint
+      - name: Run Linter
+        run: npm run lint --if-present
+
+      # 6. Cek error TypeScript (jika proyek menggunakan .ts / .tsx)
+      - name: TypeScript Check
+        run: npx tsc --noEmit
+        continue-on-error: false
