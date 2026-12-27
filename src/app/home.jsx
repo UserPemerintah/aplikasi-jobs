@@ -230,7 +230,7 @@ export default function Home() {
                           backgroundColor: isActive ? "#CEE9DC" : "transparent",
                           paddingHorizontal: 20,
                           paddingVertical: 6,
-                          borderRadius: 999,
+                          // borderRadius: 999,
                           borderRadius: isActive ? 10 : 0,
                         }}
                       >
