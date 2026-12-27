@@ -145,8 +145,7 @@ export default function SearchJobs() {
     };
   }, []);
 
-  // Komponen Isi Filter
-  const RenderFilter = () => (
+  const RenderFilter = ({ tipePekerjaan, selectedType, setSelectedType }) => (
     <View
       style={{
         padding: 12,
@@ -413,7 +412,13 @@ export default function SearchJobs() {
             </View>
 
             {/* Panel Filter */}
-            {showFilter && <RenderFilter />}
+            {showFilter && (
+              <RenderFilter
+                tipePekerjaan={tipePekerjaan}
+                selectedType={selectedType}
+                setSelectedType={setSelectedType}
+              />
+            )}
 
             {/* Riwayat muncul saat input diklik/fokus */}
             {isSearchFocused && riwayatSearch.length > 0 && (
