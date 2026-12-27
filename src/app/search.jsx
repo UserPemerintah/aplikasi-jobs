@@ -62,6 +62,52 @@ const DATA_JOBS = [
   },
 ];
 
+const RenderFilter = ({ tipePekerjaan, selectedType, setSelectedType }) => (
+  <View
+    style={{
+      padding: 12,
+      backgroundColor: "#F9FAFB",
+      borderTopWidth: 2,
+      borderTopColor: "black",
+      gap: 8,
+    }}
+  >
+    <Text style={{ fontSize: 12, fontWeight: "600", color: "#374151" }}>
+      Tipe Kerja
+    </Text>
+
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+      {tipePekerjaan.map((tipe) => {
+        const isSelected = selectedType === tipe;
+        return (
+          <TouchableOpacity
+            key={tipe}
+            onPress={() => setSelectedType(tipe)}
+            style={{
+              paddingHorizontal: 12,
+              paddingVertical: 6,
+              borderRadius: 20,
+              borderWidth: 1.5,
+              borderColor: isSelected ? "#0B2E1E" : "#D1D5DB",
+              backgroundColor: isSelected ? "#CEE9DC" : "white",
+            }}
+          >
+            <Text
+              style={{
+                fontSize: 12,
+                fontWeight: isSelected ? "600" : "400",
+                color: isSelected ? "#0B2E1E" : "#4B5563",
+              }}
+            >
+              {tipe}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  </View>
+);
+
 export default function SearchJobs() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("Cari");
@@ -144,52 +190,6 @@ export default function SearchJobs() {
       hideSubscription.remove();
     };
   }, []);
-
-  const RenderFilter = ({ tipePekerjaan, selectedType, setSelectedType }) => (
-    <View
-      style={{
-        padding: 12,
-        backgroundColor: "#F9FAFB",
-        borderTopWidth: 2,
-        borderTopColor: "black",
-        gap: 8,
-      }}
-    >
-      <Text style={{ fontSize: 12, fontWeight: "600", color: "#374151" }}>
-        Tipe Kerja
-      </Text>
-
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        {tipePekerjaan.map((tipe) => {
-          const isSelected = selectedType === tipe;
-          return (
-            <TouchableOpacity
-              key={tipe}
-              onPress={() => setSelectedType(tipe)}
-              style={{
-                paddingHorizontal: 12,
-                paddingVertical: 6,
-                borderRadius: 20,
-                borderWidth: 1.5,
-                borderColor: isSelected ? "#0B2E1E" : "#D1D5DB",
-                backgroundColor: isSelected ? "#CEE9DC" : "white",
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: isSelected ? "600" : "400",
-                  color: isSelected ? "#0B2E1E" : "#4B5563",
-                }}
-              >
-                {tipe}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-    </View>
-  );
 
   // Komponen Card Lowongan Pekerjaan
   const renderJobCard = ({ item }) => {
